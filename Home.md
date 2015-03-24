@@ -1,0 +1,98 @@
+#Welcome to the [GetDotaStats](http://getdotastats.com) wiki for StatsCollectionRPG
+
+## Install Guide
+
+1. Copy `statrpg/resource/flash3/StatsCollectionRPG.swf` to your addons `resource/flash3/`
+2. Add an entry for `StatsCollectionRPG.swf` in your addons `resource/flash3/custom_ui.txt`. You can find an example custom_ui.txt in `statrpg/resource/flash3/custom_ui.txt` for an example.
+3. Copy `statrpg/scripts/stat_collection_rpg.swf` to your addons `scripts/` and modify it to be `"live" "1"`
+4. in your addons `scripts/custom_events.txt` make sure it has `stat_collection_steamID` defined, if it doesn't, copy it from `statrpg/scripts/custom_events.txt`
+5. When all players are connected_full (in Lua) run the code listed below
+
+```lua
+-- Stats Collection (RPG, Highscores, Achievements)
+-- This is for Flash to know its steamID
+j = {}
+for i=0,9 do
+	j[i+1] = tostring(PlayerResource:GetSteamAccountID(i))
+end
+local result = table.concat(j, ",")
+j = {ids=result}
+FireGameEvent("stat_collection_steamID", j)
+```
+
+## Scaleform API
+All the API calls to StatsCollectionRPG have the same variable names, and will be used in this document, they are as follows:
+
+
+|Name|Datatype|Example value | Explanation
+|----|--------|--------------|------------
+|modID|String|d8a3135487c608c370026ddea7fdd2c4|The unique ModID from GetDotaStats (this is Test Mod #1)
+|saveID|int|5|The unique saveID for this save, saveID's are per user, per mod.
+|jsonData|Object|{ level : 25 } | This is where you would store all your info for this save
+|metaData|Object|{ name : "Bob"}| This is where you would store the info for the user to identify which save is which
+|callback|Function|functionName| This is the function that will be called when the API call is finished.  
+* `jsonData` and `metaData` can be pretty much anything as long as it can fit inside json  
+* `callback` will be explained on a per-function basis below
+
+```as3
+//This will be used in the rest of the Documentation to save time and make it look neater
+var statsRPG:MovieClip = globals.Loader_StatsCollectionRPG.movieClip;
+```
+
+### SaveData
+```as3
+statsRPG.SaveData(modID, saveID, jsonData, metaData, callback);
+
+//success is somewhat self explanatory, if this call worked, it will be true
+public function callback(success:Boolean) {
+	if (success) {
+		trace("Huzzah?");
+	}
+}
+```
+
+### DeleteSave
+```as3
+statsRPG.DeleteSave(modID, saveID, callback);
+
+//success is somewhat self explanatory, if this call worked, it will be true
+public function callback(success:Boolean) {
+	if (success) {
+		trace("Huzzah?");
+	}
+}
+```
+### GetSave
+```as3
+statsRPG.GetSave(modID, saveID, callback);
+
+//jsonData is the jsonData of the save you requested
+public function callback(jsonData:Object) {
+}
+```
+### GetList
+```as3
+statsRPG.GetList(modID, callback);
+//metaArray is an array of metadata
+public function callback(metaArray:Array) {
+	for (metaData in metaArray) {
+		//This will vary wildly depending on what metadata you store, this is from the example above.
+		trace(metaData["name"]);
+	}
+}
+```
+### CreateSave
+```as3
+statsRPG.CreateSave(modID, callback);
+
+//saveID is the current available saveID for this user (for this mod)
+public function callback(saveID:int) {
+	//saveID here will be used when you are creating a new save, and would feed this number into
+	//statsRPG.CreateSave(modID, saveID, jsonData, metaData);
+	trace(saveID.toString());
+```
+## Lua API
+N/A If you feel like this is *required* feel free to message SinZ on #getdotastats over at irc.gamesurge.net
+
+## Protocol Specs
+Check the [README](https://github.com/GetDotaStats/stat-rpg/blob/master/README.md) for this
