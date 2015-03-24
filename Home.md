@@ -2,11 +2,11 @@
 
 ## Install Guide
 
-1. Copy `statrpg/resource/flash3/StatsCollectionRPG.swf` to your addons `resource/flash3/`
-2. Add an entry for `StatsCollectionRPG.swf` in your addons `resource/flash3/custom_ui.txt`. You can find an example custom_ui.txt in `statrpg/resource/flash3/custom_ui.txt` for an example.
-3. Copy `statrpg/scripts/stat_collection_rpg.kv` to your addons `scripts/` and modify it to be `"live" "1"`
-4. in your addons `scripts/custom_events.txt` make sure it has `stat_collection_steamID` defined, if it doesn't, copy it from `statrpg/scripts/custom_events.txt`
-5. When all players are connected_full (in Lua) run the code listed below
+1. Copy `statrpg/resource/flash3/StatsCollectionRPG.swf` to your addons `resource/flash3/` folder.
+2. Add an entry for `StatsCollectionRPG.swf` in your addon's `resource/flash3/custom_ui.txt` folder. You can find an [example custom_ui.txt here.](https://github.com/GetDotaStats/stat-rpg/blob/master/statrpg/resource/flash3/custom_ui.txt)
+3. Copy `statrpg/scripts/stat_collection_rpg.kv` to your addon's `scripts/` folder and modify it to be `"live" "1"`
+4. in your addons `scripts/custom_events.txt` make sure it has `stat_collection_steamID` defined, if it doesn't, copy it from [here.](https://github.com/GetDotaStats/stat-rpg/blob/master/statrpg/scripts/custom_events.txt)
+5. When all players are fully connected (in Lua) run the code listed below
 
 ```lua
 -- Stats Collection (RPG, Highscores, Achievements)
@@ -26,7 +26,7 @@ All the API calls to StatsCollectionRPG have the same variable names, and will b
 
 |Name|Datatype|Example value | Explanation
 |----|--------|--------------|------------
-|modID|String|d8a3135487c608c370026ddea7fdd2c4|The unique ModID from GetDotaStats (this is Test Mod #1)
+|modID|String|d8a3135487c608c370026ddea7fdd2c4|The unique ModID from GetDotaStats (the example is from `Test Mod #1`)
 |saveID|int|5|The unique saveID for this save, saveID's are per user, per mod.
 |jsonData|Object|{ level : 25 } | This is where you would store all your info for this save
 |metaData|Object|{ name : "Bob"}| This is where you would store the info for the user to identify which save is which
@@ -40,10 +40,11 @@ var statsRPG:MovieClip = globals.Loader_StatsCollectionRPG.movieClip;
 ```
 
 ### SaveData
+This function sets the `jsonData` and `metaData` of `saveID`, for this user  
 ```as3
 statsRPG.SaveData(modID, saveID, jsonData, metaData, callback);
 
-//success is somewhat self explanatory, if this call worked, it will be true
+//success is somewhat self explanatory, if this call worked, it will be true  
 public function callback(success:Boolean) {
 	if (success) {
 		trace("Huzzah?");
@@ -52,10 +53,10 @@ public function callback(success:Boolean) {
 ```
 
 ### DeleteSave
+This function will delete `saveID` for this user
 ```as3
 statsRPG.DeleteSave(modID, saveID, callback);
-
-//success is somewhat self explanatory, if this call worked, it will be true
+//success is somewhat self explanatory, if this call worked, it will be true  
 public function callback(success:Boolean) {
 	if (success) {
 		trace("Huzzah?");
@@ -63,6 +64,7 @@ public function callback(success:Boolean) {
 }
 ```
 ### GetSave
+This function will retrieve the `jsonData` of `saveID`, for this user  
 ```as3
 statsRPG.GetSave(modID, saveID, callback);
 
@@ -71,6 +73,7 @@ public function callback(jsonData:Object) {
 }
 ```
 ### GetList
+This function will retrieve the 10 most recent mods `metaData` as an Array for this user  
 ```as3
 statsRPG.GetList(modID, callback);
 //metaArray is an array of metadata
@@ -82,6 +85,7 @@ public function callback(metaArray:Array) {
 }
 ```
 ### CreateSave
+This function will retrieve an available `saveID` to be used for a new save, for this user.  
 ```as3
 statsRPG.CreateSave(modID, callback);
 
