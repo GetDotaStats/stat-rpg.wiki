@@ -4,7 +4,7 @@
 
 1. Copy `statrpg/resource/flash3/StatsCollectionRPG.swf` to your addons `resource/flash3/`
 2. Add an entry for `StatsCollectionRPG.swf` in your addons `resource/flash3/custom_ui.txt`. You can find an example custom_ui.txt in `statrpg/resource/flash3/custom_ui.txt` for an example.
-3. Copy `statrpg/scripts/stat_collection_rpg.swf` to your addons `scripts/` and modify it to be `"live" "1"`
+3. Copy `statrpg/scripts/stat_collection_rpg.kv` to your addons `scripts/` and modify it to be `"live" "1"`
 4. in your addons `scripts/custom_events.txt` make sure it has `stat_collection_steamID` defined, if it doesn't, copy it from `statrpg/scripts/custom_events.txt`
 5. When all players are connected_full (in Lua) run the code listed below
 
