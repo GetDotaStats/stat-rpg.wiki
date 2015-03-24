@@ -69,6 +69,7 @@ This function will retrieve the `jsonData` of `saveID`, for this user
 statsRPG.GetSave(modID, saveID, callback);
 
 //jsonData is the jsonData of the save you requested
+//Will be null if the request failed somehow
 public function callback(jsonData:Object) {
 }
 ```
@@ -76,7 +77,9 @@ public function callback(jsonData:Object) {
 This function will retrieve the 10 most recent mods `metaData` as an Array for this user  
 ```as3
 statsRPG.GetList(modID, callback);
+
 //metaArray is an array of metadata
+//Will be null if the request failed somehow
 public function callback(metaArray:Array) {
 	for (metaData in metaArray) {
 		//This will vary wildly depending on what metadata you store, this is from the example above.
@@ -90,6 +93,7 @@ This function will retrieve an available `saveID` to be used for a new save, for
 statsRPG.CreateSave(modID, callback);
 
 //saveID is the current available saveID for this user (for this mod)
+//Will be null if the request failed somehow
 public function callback(saveID:int) {
 	//saveID here will be used when you are creating a new save, and would feed this number into
 	//statsRPG.CreateSave(modID, saveID, jsonData, metaData);
