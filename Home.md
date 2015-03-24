@@ -26,8 +26,8 @@ All the API calls to StatsCollectionRPG have the same variable names, and will b
 
 |Name|Datatype|Example value | Explanation
 |----|--------|--------------|------------
-|modID|String|d8a3135487c608c370026ddea7fdd2c4|The unique ModID from GetDotaStats (the example is from `Test Mod #1`)
-|saveID|int|5|The unique saveID for this save, saveID's are per user, per mod.
+|modID|String|d8a3135487c608c370026ddea7fdd2c4|The unique ModID from GetDotaStats <br/>(the example is from `Test Mod #1`)
+|saveID|int|5|The unique saveID for this save<br/>saveID's are per user, per mod.
 |jsonData|Object|{ level : 25 } | This is where you would store all your info for this save
 |metaData|Object|{ name : "Bob"}| This is where you would store the info for the user to identify which save is which
 |callback|Function|functionName| This is the function that will be called when the API call is finished.  
@@ -94,6 +94,7 @@ public function callback(saveID:int) {
 	//saveID here will be used when you are creating a new save, and would feed this number into
 	//statsRPG.CreateSave(modID, saveID, jsonData, metaData);
 	trace(saveID.toString());
+}
 ```
 ## Lua API
 N/A If you feel like this is *required* feel free to message SinZ on #getdotastats over at irc.gamesurge.net
