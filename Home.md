@@ -79,7 +79,7 @@ This function will retrieve the 10 most recent mods `metaData` as an Array for t
 statsRPG.GetList(modID, callback);
 
 //metaArray is an array of metadata
-//Will be null if the request failed somehow
+//Will be an empty array if it failed somehow
 public function callback(metaArray:Array) {
 	for (metaData in metaArray) {
 		//This will vary wildly depending on what metadata you store, this is from the example above.
