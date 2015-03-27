@@ -29,7 +29,7 @@ All the API calls to StatsCollectionRPG have the same variable names, and will b
 |modID|String|d8a3135487c608c370026ddea7fdd2c4|The unique ModID from GetDotaStats <br/>(the example is from `Test Mod #1`)
 |saveID|int|5|The unique saveID for this save<br/>saveID's are per user, per mod.
 |jsonData|Object|{ level : 25 } | This is where you would store all your info for this save
-|metaData|Object|{ name : "Bob"}| This is where you would store the info for the user to identify which save is which
+|metaData|Object or String|{ name : "Bob"}| This is where you would store the info for the user to identify which save is which
 |callback|Function|functionName| This is the function that will be called when the API call is finished.  
 * `jsonData` and `metaData` can be pretty much anything as long as it can fit inside json  
 * `callback` will be explained on a per-function basis below
@@ -40,7 +40,8 @@ var statsRPG:MovieClip = globals.Loader_StatsCollectionRPG.movieClip;
 ```
 
 ### SaveData
-This function sets the `jsonData` and `metaData` of `saveID`, for this user  
+This function sets the `jsonData` and `metaData` of `saveID`, for this user 
+**NOTE:** `jsonData` and `metaData` needs to be an object that can be JSON, but metaData optionally can also be a String
 ```as3
 statsRPG.SaveData(modID, saveID, jsonData, metaData, callback);
 
