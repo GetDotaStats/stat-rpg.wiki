@@ -72,7 +72,18 @@ statsRPG.GetSave(modID, saveID, callback);
 //jsonData is the jsonData of the save you requested
 //Will be null if the request failed somehow
 public function callback(jsonData:Object) {
+	trace("##CALLBACK3");
+	for (var info in jsonData) {
+		trace("jsonData." + info + " = " + jsonData[info]);
+	}
+	trace("##END_CALLBACK3");
 }
+```
+output of this will look like:
+```
+[   Scaleform       ]: SF: ##CALLBACK3
+[   Scaleform       ]: SF: jsonData.hello = world
+[   Scaleform       ]: SF: ##END_CALLBACK3
 ```
 ### GetList
 This function will retrieve the 10 most recent mods `metaData` as an Array for this user  
@@ -82,11 +93,38 @@ statsRPG.GetList(modID, callback);
 //metaArray is an array of metadata
 //Will be an empty array if it failed somehow
 public function callback(metaArray:Array) {
-	for (metaData in metaArray) {
-		//This will vary wildly depending on what metadata you store, this is from the example above.
-		trace(metaData["name"]);
+	trace("##CALLBACK");
+	for each (var entry:Object in jsonArray) {
+		trace(entry.saveID);
+		trace("##METADATA");
+		for (var metaData in entry.metaData) {
+			trace("entry.metaData." + metaData + " = " + entry.metaData[metaData]);
+		}
+		trace("##END_METADATA");
+		trace(entry.dateRecorded.toString());
 	}
+	trace("##END_CALLBACK");
 }
+```
+output of this will look like:
+```
+[   Scaleform       ]: SF: ##CALLBACK
+[   Scaleform       ]: SF: 1
+[   Scaleform       ]: SF: ##METADATA
+[   Scaleform       ]: SF: entry.metaData.name = bob
+[   Scaleform       ]: SF: ##END_METADATA
+[   Scaleform       ]: SF: Thu Mar 26 17:54:18 GMT+1000 2015
+[   Scaleform       ]: SF: 2
+[   Scaleform       ]: SF: ##METADATA
+[   Scaleform       ]: SF: entry.metaData.name = bob
+[   Scaleform       ]: SF: ##END_METADATA
+[   Scaleform       ]: SF: Fri Mar 27 12:41:14 GMT+1000 2015
+[   Scaleform       ]: SF: 3
+[   Scaleform       ]: SF: ##METADATA
+[   Scaleform       ]: SF: entry.metaData.hello = world
+[   Scaleform       ]: SF: ##END_METADATA
+[   Scaleform       ]: SF: Thu Apr 23 15:44:35 GMT+1000 2015
+[   Scaleform       ]: SF: ##END_CALLBACK
 ```
 ### CreateSave
 This function will retrieve an available `saveID` to be used for a new save, for this user.  
