@@ -26,7 +26,7 @@ All the API calls to StatsCollectionRPG have the same variable names, and will b
 
 |Name|Datatype|Example value | Explanation
 |----|--------|--------------|------------
-|modID|String|d8a3135487c608c370026ddea7fdd2c4|The unique ModID from GetDotaStats <br/>(the example is from `Test Mod #1`)
+|modID|String|[Get one here](http://getdotastats.com/#d2mods__my_mods)|The unique ModID from GetDotaStats <br/>(the example is from `Test Mod #1`)
 |saveID|int|5|The unique saveID for this save<br/>saveID's are per user, per mod.
 |jsonData|Object|{ level : 25 } | This is where you would store all your info for this save
 |metaData|Object or String|{ name : "Bob"}| This is where you would store the info for the user to identify which save is which
